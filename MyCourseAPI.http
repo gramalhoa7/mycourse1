@@ -1,0 +1,61 @@
+@MyCourseAPI_HostAddress = http://localhost:5028
+
+### Cadastro
+POST {{MyCourseAPI_HostAddress}}/register
+Content-Type: application/json
+
+{
+  "email": "aluno@exemplo.com",
+  "password": "Senha@123"
+}
+
+### Login (devolve o accessToken)
+POST {{MyCourseAPI_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "email": "aluno@exemplo.com",
+  "password": "Senha@123"
+}
+
+### Planos ativos (público)
+GET {{MyCourseAPI_HostAddress}}/Plans
+Accept: application/json
+
+### Todos os planos (só Admin/Staff)
+GET {{MyCourseAPI_HostAddress}}/AllPlans
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Aulas de uma matéria (precisa de login)
+GET {{MyCourseAPI_HostAddress}}/Lessons?mat=Matemática
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Meu perfil
+GET {{MyCourseAPI_HostAddress}}/Profile
+Authorization: Bearer {{token}}
+
+### Editar parte do perfil
+PATCH {{MyCourseAPI_HostAddress}}/Profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "objective": "Enem",
+  "city": "Fortaleza",
+  "state": "CE"
+}
+
+### Enviar foto de perfil (multipart, campo "file")
+POST {{MyCourseAPI_HostAddress}}/Profile/Photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="file"; filename="foto.jpg"
+Content-Type: image/jpeg
+
+< ./foto.jpg
+--limite--
+
